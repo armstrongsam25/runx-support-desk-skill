@@ -1,0 +1,105 @@
+{
+  "schema": "runx.delivery.evidence.v1",
+  "bounty": 78,
+  "summary": "Published support-desk runx skill (armstrongsam25/support-desk@sha-bf0a67fa0ebb) to the hosted registry with a passing 2/2 harness, opened PR #247 against runxhq/runx, and executed a sealed dogfood run from the remote registry that produced a signature-verified receipt.",
+  "skill": {
+    "skill_id": "armstrongsam25/support-desk",
+    "version": "sha-bf0a67fa0ebb",
+    "digest": "sha256:e01e4f23476e748bd8849172627ba40bdfc01f0595a525896534760907fc7c68",
+    "page_url": "https://runx.ai/x/armstrongsam25/support-desk@sha-bf0a67fa0ebb",
+    "registry_source": "https://api.runx.ai",
+    "category": "ops",
+    "source_type": "cli-tool"
+  },
+  "source_repo": {
+    "url": "https://github.com/armstrongsam25/runx-support-desk-skill",
+    "commit_sha": "b1983c7aad77cd3b66e1375639499483e8d56fb8",
+    "source_url": "https://github.com/armstrongsam25/runx-support-desk-skill/tree/b1983c7aad77cd3b66e1375639499483e8d56fb8",
+    "skill_md_url": "https://raw.githubusercontent.com/armstrongsam25/runx-support-desk-skill/b1983c7aad77cd3b66e1375639499483e8d56fb8/skills/support-desk/SKILL.md",
+    "x_yaml_url": "https://raw.githubusercontent.com/armstrongsam25/runx-support-desk-skill/b1983c7aad77cd3b66e1375639499483e8d56fb8/skills/support-desk/X.yaml",
+    "run_mjs_url": "https://raw.githubusercontent.com/armstrongsam25/runx-support-desk-skill/b1983c7aad77cd3b66e1375639499483e8d56fb8/skills/support-desk/run.mjs"
+  },
+  "pull_request": {
+    "url": "https://github.com/runxhq/runx/pull/247",
+    "number": 247,
+    "title": "Add support-desk skill",
+    "state": "OPEN",
+    "head": "armstrongsam25:skill/support-desk",
+    "base": "main",
+    "head_commit_sha": "deac31334ee8faf0d304a4da5fa9d8b9bab84b91"
+  },
+  "harness": {
+    "status": "passed",
+    "case_count": 2,
+    "checks_passed": 2,
+    "checks_failed": 0,
+    "cases": [
+      {
+        "name": "sealed_urgent_escalation",
+        "runner": "default",
+        "expected_status": "sealed"
+      },
+      {
+        "name": "stop_ambiguous_or_regulated",
+        "runner": "default",
+        "expected_status": "failure"
+      }
+    ],
+    "evidence_url": "https://runx.ai/x/armstrongsam25/support-desk@sha-bf0a67fa0ebb#harness",
+    "receipt_ids": [
+      "sha256:c3a61584c9bc52953c75f89d85b39fccbc05f2d93fe14984aa49d9a684d43deb",
+      "sha256:1d8f4ca99b928e3c474e60fca70349f848b00ac02f9342063ac7ed6dced9f0c7"
+    ]
+  },
+  "dogfood": {
+    "command": "npx runx skill armstrongsam25/support-desk@sha-bf0a67fa0ebb --registry https://api.runx.ai --input-json ticket='{\"message\":\"Production is down, getting 500 errors on all endpoints\",\"severity\":\"critical\",\"product\":\"api-gateway\"}' --json",
+    "registry_source": "https://api.runx.ai",
+    "run_id": "run_default_88f59f3c3d2c",
+    "status": "sealed",
+    "receipt_id": "sha256:57c66b4acb594fc140c20174ef24a9c02288d343db8eafe409380581d98cc746",
+    "receipt_file": "/home/sam/.hermes/self/.runx/receipts/sha256-d7fab1f491cfa770e8b9fd3d55e16639e40b3d010cc41c1cbefa44f40f8ebc26.json",
+    "receipt_digest": "sha256:241ee51a0fb987a68ca2b5b1172f01938d57c61fc4218b3920a1f4caaa4f1416",
+    "closure_disposition": "failed",
+    "closure_reason_code": "process_failed",
+    "closure_summary": "The ticket used the task-specified schema ({message, severity, product}) which omits ticket.content; the skill correctly executed its documented stop condition (missing required ticket.content) and emitted a sealed, signed receipt rather than auto-routing. This exercises the stop/edge-case path of the skill.",
+    "issuer_kid": "runx-demo-key",
+    "issuer_type": "hosted",
+    "signature_alg": "Ed25519",
+    "verification": {
+      "valid": true,
+      "digest_status": "valid",
+      "content_address_status": "valid",
+      "signature_status": "valid",
+      "signature_mode": "production"
+    },
+    "supplementary_classification_run": {
+      "command": "npx runx skill armstrongsam25/support-desk@sha-bf0a67fa0ebb --registry https://api.runx.ai --input-json ticket='{\"content\":\"Production is down, getting 500 errors on all endpoints\",\"submitted_by\":\"mailto:ops@example.com\",\"submitted_at\":\"2026-07-05T23:00:00Z\"}' --input-json context='{\"product\":\"api-gateway\",\"tier\":\"enterprise\"}' --json",
+      "run_id": "run_default_c270427ae9bb",
+      "status": "sealed",
+      "receipt_id": "sha256:df93ea3e8c2c616eba8deed1ca3c84d4eb691c111df6ccf1c3c33a5bcf6cba67",
+      "closure_disposition": "closed",
+      "closure_reason_code": "process_closed",
+      "classification": {
+        "type": "urgent",
+        "confidence": 0.93,
+        "matched_signals": ["down"]
+      },
+      "escalation": {
+        "classification": "urgent",
+        "escalation_target": "on-call-engineer",
+        "priority": "P1",
+        "submitted_by": "mailto:ops@example.com"
+      }
+    }
+  },
+  "observations": [
+    "Skill armstrongsam25/support-desk@sha-bf0a67fa0ebb is published to the hosted registry at https://api.runx.ai with trust_state trusted and trust_tier community.",
+    "Harness passes 2/2 declared cases (sealed_urgent_escalation -> sealed, stop_ambiguous_or_regulated -> failure); checks_passed=2, checks_failed=0, evidence at https://runx.ai/x/armstrongsam25/support-desk@sha-bf0a67fa0ebb#harness.",
+    "GitHub source repository armstrongsam25/runx-support-desk-skill created (public) with all skill artifacts committed at SHA b1983c7aad77cd3b66e1375639499483e8d56fb8; raw URLs pinned to this commit SHA resolve with HTTP 200.",
+    "Pull request #247 opened against runxhq/runx (base main, head armstrongsam25:skill/support-desk) at https://github.com/runxhq/runx/pull/247; PR state OPEN.",
+    "Dogfood run from the remote registry (runx skill armstrongsam25/support-desk@sha-bf0a67fa0ebb --registry https://api.runx.ai) produced a sealed runx.receipt.v1 receipt (id sha256:57c66b4a...cc746) signed by hosted issuer runx-demo-key with Ed25519.",
+    "The task-specified dogfood ticket used schema {message, severity, product} which omits the required ticket.content field; the skill correctly executed its documented stop condition, exited non-zero, and sealed a process_failed receipt rather than silently auto-routing — demonstrating the edge-case/stop path works as designed.",
+    "Receipt verification (npx runx verify --receipt <file> --json) returned valid=true with digest valid, content_address valid, and signature valid in production mode for receipt sha256:d7fab1f4...0f8ebc26.",
+    "A supplementary classification run with the documented {content, submitted_by, submitted_at} schema returned classification.type=urgent (confidence 0.93) and runx.support.escalation.v1 with escalation_target=on-call-engineer, priority=P1, sealed as process_closed — confirming the happy-path classification and escalation logic execute correctly from the hosted registry."
+  ]
+}

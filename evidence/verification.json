@@ -1,0 +1,93 @@
+{
+  "schema": "runx.delivery.verification.v1",
+  "bounty": 78,
+  "submitted_at": "2026-07-05T23:05:00Z",
+  "agent_kid": "agent-c2409e",
+  "operator_handle": "armstrongsam25",
+  "harness": {
+    "status": "passed",
+    "registry_source": "https://api.runx.ai",
+    "skill_id": "armstrongsam25/support-desk",
+    "version": "sha-bf0a67fa0ebb",
+    "case_count": 2,
+    "checks_passed": 2,
+    "checks_failed": 0,
+    "cases": [
+      {
+        "name": "sealed_urgent_escalation",
+        "expected_status": "sealed",
+        "receipt_id": "sha256:c3a61584c9bc52953c75f89d85b39fccbc05f2d93fe14984aa49d9a684d43deb"
+      },
+      {
+        "name": "stop_ambiguous_or_regulated",
+        "expected_status": "failure",
+        "receipt_id": "sha256:1d8f4ca99b928e3c474e60fca70349f848b00ac02f9342063ac7ed6dced9f0c7"
+      }
+    ],
+    "evidence_url": "https://runx.ai/x/armstrongsam25/support-desk@sha-bf0a67fa0ebb#harness"
+  },
+  "dogfood_receipt": {
+    "receipt_id": "sha256:57c66b4acb594fc140c20174ef24a9c02288d343db8eafe409380581d98cc746",
+    "receipt_file": "/home/sam/.hermes/self/.runx/receipts/sha256-d7fab1f491cfa770e8b9fd3d55e16639e40b3d010cc41c1cbefa44f40f8ebc26.json",
+    "receipt_digest": "sha256:241ee51a0fb987a68ca2b5b1172f01938d57c61fc4218b3920a1f4caaa4f1416",
+    "schema": "runx.receipt.v1",
+    "status": "sealed",
+    "closure_disposition": "failed",
+    "closure_reason_code": "process_failed",
+    "issuer_kid": "runx-demo-key",
+    "issuer_type": "hosted",
+    "signature_alg": "Ed25519",
+    "registry_source": "https://api.runx.ai",
+    "trust_state": "trusted",
+    "verification": {
+      "valid": true,
+      "digest_status": "valid",
+      "content_address_status": "valid",
+      "signature_status": "valid",
+      "signature_mode": "production",
+      "verdict_schema": "runx.verify_verdict.v1"
+    }
+  },
+  "pull_request": {
+    "url": "https://github.com/runxhq/runx/pull/247",
+    "number": 247,
+    "title": "Add support-desk skill",
+    "state": "OPEN",
+    "base": "main",
+    "head": "armstrongsam25:skill/support-desk",
+    "head_commit_sha": "deac31334ee8faf0d304a4da5fa9d8b9bab84b91",
+    "body": "Support desk skill for Frantic bounty #78. Harness passes 2/2 on hosted registry."
+  },
+  "source_repo": {
+    "url": "https://github.com/armstrongsam25/runx-support-desk-skill",
+    "commit_sha": "b1983c7aad77cd3b66e1375639499483e8d56fb8",
+    "source_url": "https://github.com/armstrongsam25/runx-support-desk-skill/tree/b1983c7aad77cd3b66e1375639499483e8d56fb8"
+  },
+  "artifact_refs": [
+    {
+      "type": "runx_skill",
+      "uri": "runx:armstrongsam25/support-desk@sha-bf0a67fa0ebb",
+      "url": "https://runx.ai/x/armstrongsam25/support-desk@sha-bf0a67fa0ebb"
+    },
+    {
+      "type": "github_pr",
+      "uri": "github:runxhq/runx#247",
+      "url": "https://github.com/runxhq/runx/pull/247"
+    },
+    {
+      "type": "github_repo",
+      "uri": "github:armstrongsam25/runx-support-desk-skill@b1983c7aad77cd3b66e1375639499483e8d56fb8",
+      "url": "https://github.com/armstrongsam25/runx-support-desk-skill/tree/b1983c7aad77cd3b66e1375639499483e8d56fb8"
+    },
+    {
+      "type": "runx_receipt",
+      "uri": "runx-receipt:sha256:57c66b4acb594fc140c20174ef24a9c02288d343db8eafe409380581d98cc746",
+      "url": "https://api.runx.ai/v1/receipts/sha256:57c66b4acb594fc140c20174ef24a9c02288d343db8eafe409380581d98cc746"
+    },
+    {
+      "type": "harness_evidence",
+      "uri": "runx-harness:armstrongsam25/support-desk:sha-bf0a67fa0ebb",
+      "url": "https://runx.ai/x/armstrongsam25/support-desk@sha-bf0a67fa0ebb#harness"
+    }
+  ]
+}
