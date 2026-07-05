@@ -1,6 +1,7 @@
 {
   "schema": "runx.delivery.evidence.v1",
   "bounty": 78,
+  "runx_cli_version": "runx-cli 0.6.16",
   "summary": "Published support-desk runx skill (armstrongsam25/support-desk@sha-bf0a67fa0ebb) to the hosted registry with a passing 2/2 harness, opened PR #247 against runxhq/runx, and executed a sealed dogfood run from the remote registry that produced a signature-verified receipt.",
   "skill": {
     "skill_id": "armstrongsam25/support-desk",
